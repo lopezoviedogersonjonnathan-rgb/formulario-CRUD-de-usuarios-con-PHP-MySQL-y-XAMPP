@@ -1,0 +1,240 @@
+/* ====================================================================
+   ESTILO GENERAL DEL BODY (toda la página)
+==================================================================== */
+body {
+    /* Define la fuente de letra de TODO el texto de la página.
+       Arial es la preferida; sans-serif es el respaldo si el
+       dispositivo no tiene Arial instalada. */
+    font-family: Arial, sans-serif;
+
+    /* Color de fondo de toda la pantalla: un gris muy clarito.
+       #f2f2f2 es un código hexadecimal de color. */
+    background-color: #f2f2f2;
+
+    /* display: flex convierte al body en un "organizador automático"
+       de todo lo que tenga adentro. Por sí sola no centra nada, pero
+       HABILITA que las siguientes dos propiedades funcionen. */
+    display: flex;
+
+    /* Centra el contenido HORIZONTALMENTE (de izquierda a derecha). */
+    justify-content: center;
+
+    /* Centra el contenido VERTICALMENTE (de arriba a abajo). */
+    align-items: center;
+
+    /* 100vh = 100% de la altura visible de la pantalla del usuario.
+       Necesario para que align-items: center tenga "espacio" de
+       sobra arriba/abajo para poder centrar algo. */
+    height: 100vh;
+
+    /* Elimina el margen invisible que los navegadores ponen por
+       defecto alrededor del body, para que el fondo gris cubra TODA
+       la pantalla sin bordecitos blancos raros. */
+    margin: 0;
+}
+
+/* ====================================================================
+   ESTILO DE LA TARJETA BLANCA (la caja que contiene todo:
+   formulario + tabla)
+==================================================================== */
+.contenedor {
+    /* El punto "." antes de "contenedor" significa: "selecciona
+       cualquier elemento que tenga class="contenedor" en el HTML". */
+
+    /* Fondo blanco, para contrastar con el gris del body. */
+    background-color: white;
+
+    /* Espacio de "relleno" ENTRE la pared de la caja y su contenido
+       (el texto, los inputs, etc.), para que no se vea apretado. */
+    padding: 30px;
+
+    /* Redondea las esquinas de la caja, dándole un look moderno. */
+    border-radius: 10px;
+
+    /* Le agrega una sombra sutil alrededor, para un efecto de
+       "flotar" sobre el fondo. Los valores son: desplazamiento
+       horizontal, desplazamiento vertical, difuminado, y color con
+       transparencia (rgba con 0.2 = 20% de opacidad). */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+
+    /* Ancho fijo de la caja en pantallas grandes. */
+    width: 600px;
+
+    /* Pero nunca más ancho que el 90% del espacio disponible, para
+       que en pantallas pequeñas (como celulares) la caja se achique
+       y no se salga de la pantalla. */
+    max-width: 90%;
+}
+
+/* ====================================================================
+   ESTILO DE LOS LABELS (los textos "Nombre:", "Correo:")
+==================================================================== */
+label {
+    /* display: block hace que el label se comporte como un párrafo
+       completo, ocupando toda la fila y empujando al siguiente
+       elemento (el input) hacia la línea de abajo. Por defecto,
+       <label> es "inline" (como una palabra suelta), por eso sin
+       esto, el texto y el input quedaban pegados en la misma fila. */
+    display: block;
+
+    /* Espacio ARRIBA del label, separándolo del campo anterior. */
+    margin-top: 15px;
+
+    /* Espacio ABAJO del label, pero más chico, para que quede
+       "pegadito" a su input correspondiente. */
+    margin-bottom: 5px;
+
+    /* Texto en negrita, para que se note que es una etiqueta. */
+    font-weight: bold;
+}
+
+/* ====================================================================
+   ESTILO DE LOS INPUTS (las casillas de texto)
+==================================================================== */
+input {
+    /* El input ocupa el 100% del ancho disponible dentro de su
+       contenedor padre, para que nombre y correo tengan el mismo
+       ancho, alineados. */
+    width: 100%;
+
+    /* Espacio interno, para que el texto que escribas no quede
+       pegado al borde izquierdo. */
+    padding: 8px;
+
+    /* Borde delgado, sólido (sin cortes), de color gris clarito,
+       alrededor de la casilla. */
+    border: 1px solid #ccc;
+
+    /* Esquinas redondeaditas, para combinar con el resto del diseño. */
+    border-radius: 5px;
+
+    /* SIN esto, el padding se SUMARÍA aparte del 100% de ancho,
+       haciendo que el input se desborde de su contenedor. Con
+       box-sizing: border-box, el padding se cuenta DENTRO de ese
+       100%, así el input respeta el ancho exacto disponible. */
+    box-sizing: border-box;
+}
+
+/* ====================================================================
+   ESTILO DEL BOTÓN "Registrar" / "Actualizar"
+==================================================================== */
+button {
+    /* Ocupa todo el ancho disponible, igual que los inputs. */
+    width: 100%;
+
+    /* Espacio interno, para que el botón se vea más grande/cómodo. */
+    padding: 10px;
+
+    /* Separa el botón del campo de arriba (correo), para que no
+       quede pegado. */
+    margin-top: 20px;
+
+    /* Color verde, típico de botones de "acción positiva" (guardar/
+       confirmar/registrar). */
+    background-color: #4CAF50;
+
+    /* Color del TEXTO del botón (blanco), para que se lea bien sobre
+       el fondo verde oscuro. */
+    color: white;
+
+    /* Elimina el borde gris feo que los botones traen por defecto. */
+    border: none;
+
+    /* Esquinas redondeaditas, consistencia con el resto del diseño. */
+    border-radius: 5px;
+
+    /* Texto en negrita, para que se note como una acción importante. */
+    font-weight: bold;
+
+    /* Cuando el mouse pase por encima, cambia de flechita normal a
+       una "manito", indicando visualmente que esto es clickeable. */
+    cursor: pointer;
+}
+
+/* ====================================================================
+   ESTILO DE LA TABLA (donde se listan los usuarios)
+==================================================================== */
+table {
+    /* La tabla ocupa todo el ancho disponible, alineándose con el
+       formulario de arriba. */
+    width: 100%;
+
+    /* Separa la tabla del botón "Registrar" que está justo arriba. */
+    margin-top: 20px;
+
+    /* Por defecto, cada celda de una tabla HTML tiene su propio
+       borde individual, dejando un pequeño espacio (doble línea)
+       entre celdas vecinas. border-collapse: collapse junta todos
+       esos bordes en una sola línea compartida, dando un aspecto
+       más limpio y profesional. */
+    border-collapse: collapse;
+}
+
+/* ====================================================================
+   ESTILO COMPARTIDO de los encabezados (th) Y las celdas normales (td)
+   La coma "," entre selectores significa: "aplica esto a AMBOS"
+==================================================================== */
+th, td {
+    /* Espacio interno en cada celdita, para que el texto no quede
+       pegado al borde. */
+    padding: 8px;
+
+    /* Una línea SOLO en la parte de abajo de cada celda (no en los
+       4 lados), creando el efecto de "líneas horizontales" típico
+       de tablas elegantes. */
+    border-bottom: 1px solid #ddd;
+
+    /* Alinea el texto hacia la izquierda (los <th> vienen centrados
+       por defecto en HTML; con esto igualamos todo a la izquierda). */
+    text-align: left;
+
+    /* Tamaño de letra ligeramente más pequeño, para que se vea más
+       compacto y organizado. */
+    font-size: 14px;
+}
+
+/* ====================================================================
+   ESTILO SOLO para los encabezados (ID, Nombre, Email, Acción)
+==================================================================== */
+th {
+    /* Mismo verde que usamos en el botón, para crear consistencia
+       visual: el verde se vuelve "el color de las acciones/cabeceras"
+       en toda la página. */
+    background-color: #4CAF50;
+
+    /* Texto blanco, para que se lea bien sobre el fondo verde. */
+    color: white;
+}
+
+/* ====================================================================
+   ESTILO de los links "Eliminar" y "Editar"
+   "td a" significa: "selecciona solo los <a> que estén DENTRO de
+   un <td>" (no todos los links de la página en general)
+==================================================================== */
+td a {
+    /* Separa el link "Eliminar" del link "Editar", para que no
+       queden pegados (en el HTML están uno justo después del otro). */
+    margin-right: 10px;
+
+    /* Por defecto, todos los links vienen subrayados. Esto elimina
+       ese subrayado, para un look más limpio y moderno. */
+    text-decoration: none;
+
+    /* Mismo verde corporativo, para que se vean como "acciones del
+       sistema", coherentes con el resto del diseño. */
+    color: #4CAF50;
+
+    /* Texto en negrita. */
+    font-weight: bold;
+}
+
+/* ====================================================================
+   EFECTO al pasar el mouse sobre los links
+   ":hover" es un "pseudo-selector": aplica el estilo SOLO cuando el
+   mouse esté pasando POR ENCIMA del elemento.
+==================================================================== */
+td a:hover {
+    /* Cuando el mouse pase sobre el link, vuelve a aparecer el
+       subrayado, confirmando visualmente "sí, esto es clickeable". */
+    text-decoration: underline;
+}
