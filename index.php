@@ -1,27 +1,47 @@
 <?php
 // ====================================================================
-// BLOQUE DE PHP INICIAL: aquí preparamos los datos ANTES de mostrar
-// cualquier cosa en pantalla. Esto se ejecuta primero, en silencio,
-// y solo después se empieza a dibujar el HTML hacia abajo.
+// PROTECCIÓN DE SESIÓN - Va SIEMPRE al principio, antes de todo
 // ====================================================================
 
-// Traemos la conexión a la base de datos ya lista (definida en
-// conexion.php), para poder usarla en este archivo.
+// session_start() es obligatorio en cualquier archivo que quiera
+// leer o escribir variables de sesión. Sin esta línea, PHP no
+// puede acceder a $_SESSION y no sabrá si el usuario ya inició
+// sesión o no. Debe ir ANTES de cualquier HTML o echo.
+session_start();
+
+// isset() verifica si una variable existe y tiene valor.
+// El signo "!" significa "NO". Entonces esto se lee:
+// "SI la variable $_SESSION['usuario'] NO existe..."
+// ...significa que nadie ha iniciado sesión todavía, o que
+// la sesión ya expiró/fue destruida.
+if (!isset($_SESSION['usuario'])) {
+
+    // Si no hay sesión activa, redirigimos al login.
+    // El usuario NO puede ver el contenido de esta página
+    // sin haber iniciado sesión primero.
+    header("Location: login.php");
+
+    // exit() obligatorio después de header() — detiene el
+    // resto del código inmediatamente.
+    exit();
+}
+
+// ====================================================================
+// BLOQUE DE PHP: preparamos los datos ANTES de mostrar el HTML
+// ====================================================================
+
+// Traemos la conexión a la base de datos ya lista.
 include "conexion.php";
 
 // SELECT * FROM usuarios significa:
 // SELECT  -> "trae..."
 // *       -> "...TODAS las columnas (id, nombre, email)..."
 // FROM usuarios -> "...de la tabla usuarios"
-// O sea: "trae absolutamente todos los datos de todos los usuarios
-// que existan en la tabla", sin ningún filtro.
 $sql = "SELECT * FROM usuarios";
 
-// Ejecutamos esa consulta. A diferencia de guardar.php (donde solo
-// nos importaba si funcionó sí/no), aquí SÍ nos importa el contenido
-// que trae, por eso lo guardamos en la variable $resultado. Piensa en
-// $resultado como una "caja" con todas las fichas de usuarios que
-// vamos a necesitar mostrar una por una más abajo.
+// Ejecutamos la consulta y guardamos el resultado en $resultado,
+// que será una "caja" con todas las fichas de usuarios para
+// mostrar una por una más abajo con el bucle while.
 $resultado = mysqli_query($conexion, $sql);
 
 ?>
@@ -38,21 +58,33 @@ $resultado = mysqli_query($conexion, $sql);
 
         <h2>Formulario de Registro de Usuario</h2>
 
+        <!-- Mostramos un mensaje de bienvenida personalizado usando
+             el nombre de usuario guardado en la sesión.
+             $_SESSION['usuario'] contiene el nombre del usuario que
+             inició sesión (lo guardamos en verificar_login.php). -->
+        <p>Bienvenido, <strong><?php echo $_SESSION['usuario']; ?></strong>
+        | <a href="cerrar_sesion.php">Cerrar sesión</a></p>
+
         <form action="guardar.php" method="POST">
 
             <label for="nombre">Nombre:</label>
-            <input type="text" id="nombre" name="nombre" placeholder="Ingrese su nombre" required>
+            <input type="text"
+                   id="nombre"
+                   name="nombre"
+                   placeholder="Ingrese su nombre"
+                   required>
 
             <label for="email">Correo:</label>
-            <input type="email" id="email" name="email" placeholder="Ingrese su correo electrónico" required>
+            <input type="email"
+                   id="email"
+                   name="email"
+                   placeholder="Ingrese su correo electrónico"
+                   required>
 
             <button type="submit">Registrar</button>
 
         </form>
 
-        <!-- Tabla que lista todos los usuarios guardados en la base
-             de datos. Cada fila se genera de forma automática con
-             el bucle PHP que viene mas abajo. -->
         <table>
             <tr>
                 <th>ID</th>
@@ -62,19 +94,11 @@ $resultado = mysqli_query($conexion, $sql);
             </tr>
 
             <?php
-            // ============================================================
-            // BUCLE while: repite el codigo de aqui adentro una y otra
-            // vez, MIENTRAS todavia existan usuarios por mostrar.
-            //
-            // mysqli_fetch_assoc trae UNA sola fila (un usuario) de la
-            // variable $resultado, la convierte en un arreglo con
-            // compartimentos con nombre (id, nombre, email), y avanza
-            // el contador interno para la siguiente vuelta.
-            //
-            // Cuando ya no quedan mas filas, esa funcion devuelve NULL,
-            // que PHP entiende como "falso", y ahi el bucle se detiene
-            // solo, sin que nosotros le digamos cuando parar.
-            // ============================================================
+            // Bucle while: repite el bloque de código una y otra
+            // vez mientras existan usuarios por mostrar.
+            // mysqli_fetch_assoc saca UNA fila por vuelta del bucle,
+            // y cuando ya no quedan más, devuelve NULL y el bucle
+            // se detiene automáticamente.
             while ($fila = mysqli_fetch_assoc($resultado)) {
             ?>
 
@@ -89,9 +113,8 @@ $resultado = mysqli_query($conexion, $sql);
             </tr>
 
             <?php
-            // Esta llave de cierre termina el bloque que se repite.
-            // PHP vuelve arriba, revisa si hay otra fila, y decide si
-            // repetir una vez mas o continuar con el resto de la pagina.
+            // Cierre del bucle while. PHP vuelve arriba, revisa
+            // si hay otra fila, y decide si repetir o continuar.
             }
             ?>
 
